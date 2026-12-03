@@ -17,11 +17,6 @@ import {
   persistDatasetMetadata,
   readDatasetRowsFromFile,
   rowsToCsv,
-  executeApiRequest,
-  testApiConnection,
-  executeDatabaseQuery,
-  testDatabaseConnection,
-  syncDataset,
 } from "../data/index.js";
 import { AppError } from "../middleware/error-handler.js";
 import { zParams, zQuery, IdParamSchema, limitQuerySchema } from "../middleware/validation.js";
@@ -32,46 +27,12 @@ import type {
   DatasetUploadResponse,
   Dataset,
   ColumnProfile,
-  ApiSourceConfig,
-  DatabaseSourceConfig,
 } from "../types/index.js";
 
 const datasetsRouter = Router();
 
 const RowsQuerySchema = limitQuerySchema(1000, 50).extend({
   page: z.coerce.number().int().min(1).optional().default(1),
-});
-
-const ApiIngestSchema = z.object({
-  name: z.string().min(1, "Dataset name is required"),
-  description: z.string().optional(),
-  config: z.object({
-    url: z.string().url("Must be a valid HTTP or HTTPS URL"),
-    method: z.enum(["GET", "POST"]).optional().default("GET"),
-    headers: z.record(z.string(), z.string()).optional(),
-    body: z.string().optional(),
-    dataPath: z.string().optional(),
-    refreshIntervalSeconds: z.number().int().nonnegative().optional().default(0),
-  }),
-});
-
-const DatabaseIngestSchema = z.object({
-  name: z.string().min(1, "Dataset name is required"),
-  description: z.string().optional(),
-  config: z.object({
-    type: z.enum(["postgres", "mysql", "sqlite", "bigquery"]),
-    connectionString: z.string().optional(),
-    host: z.string().optional(),
-    port: z.number().int().optional(),
-    database: z.string().optional(),
-    user: z.string().optional(),
-    password: z.string().optional(),
-    ssl: z.boolean().optional(),
-    projectId: z.string().optional(),
-    credentialsJson: z.string().optional(),
-    query: z.string().min(1, "SQL query is required"),
-    refreshIntervalSeconds: z.number().int().nonnegative().optional().default(0),
-  }),
 });
 
 function formatDatasetRecord(record: {
@@ -252,185 +213,6 @@ datasetsRouter.post(
           console.error("Failed to remove temporary upload file:", unlinkErr);
         });
       }
-    }
-  }
-);
-
-/**
- * POST /api/datasets/api/test
- * Tests a REST API endpoint connection, parses rows, and returns a schema preview without saving.
- */
-datasetsRouter.post(
-  "/api/test",
-  async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const config = req.body as ApiSourceConfig;
-      if (!config.url) {
-        throw new AppError(400, "INVALID_URL", "API URL is required.");
-      }
-      const testResult = await testApiConnection(config);
-      res.json({ data: testResult });
-    } catch (err) {
-      next(err);
-    }
-  }
-);
-
-/**
- * POST /api/datasets/api
- * Ingests data from a live REST API endpoint, profiles columns, and creates a live dataset.
- */
-datasetsRouter.post(
-  "/api",
-  async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const parsed = ApiIngestSchema.safeParse(req.body);
-      if (!parsed.success) {
-        const errorMsg = parsed.error.issues.map((i) => i.message).join("; ");
-        throw new AppError(400, "VALIDATION_FAILED", errorMsg);
-      }
-
-      const { name, description, config } = parsed.data;
-
-      // 1. Fetch from live API
-      const { rows, headers, totalRows } = await executeApiRequest(config);
-
-      // 2. Profile columns
-      const schemaProfiles = profileDataset(headers, rows, totalRows);
-
-      // 3. Save rows to file storage
-      const datasetId = uuidv4();
-      const storageFilePath = await saveDatasetRowsToFile(datasetId, rows);
-
-      // 4. Persist metadata into SQLite
-      const dataset = await persistDatasetMetadata({
-        id: datasetId,
-        name: name.trim(),
-        description: description?.trim() || undefined,
-        rowCount: totalRows,
-        columnCount: headers.length,
-        schema: schemaProfiles,
-        sampleRows: rows.slice(0, 50),
-        storagePath: storageFilePath,
-        sourceFileName: config.url,
-        sourceFileType: "API",
-        sourceType: "api",
-        sourceConfigJson: JSON.stringify(config),
-        lastSyncedAt: new Date(),
-        refreshIntervalSeconds: config.refreshIntervalSeconds || 0,
-        createdById: req.user?.id || undefined,
-      });
-
-      const responsePayload: ApiResponse<DatasetUploadResponse> = {
-        data: {
-          dataset,
-          sampleRows: rows.slice(0, 50),
-        },
-      };
-
-      res.status(201).json(responsePayload);
-    } catch (err) {
-      next(err);
-    }
-  }
-);
-
-/**
- * POST /api/datasets/database/test
- * Tests database / BigQuery connectivity and previews query execution without saving.
- */
-datasetsRouter.post(
-  "/database/test",
-  async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const config = req.body as DatabaseSourceConfig;
-      if (!config.type) {
-        throw new AppError(400, "INVALID_DB_TYPE", "Database type is required.");
-      }
-      if (!config.query) {
-        throw new AppError(400, "QUERY_REQUIRED", "SQL query is required.");
-      }
-      const testResult = await testDatabaseConnection(config);
-      res.json({ data: testResult });
-    } catch (err) {
-      next(err);
-    }
-  }
-);
-
-/**
- * POST /api/datasets/database
- * Connects to a SQL database or BigQuery, runs query, profiles columns, and creates a live dataset.
- */
-datasetsRouter.post(
-  "/database",
-  async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const parsed = DatabaseIngestSchema.safeParse(req.body);
-      if (!parsed.success) {
-        const errorMsg = parsed.error.issues.map((i) => i.message).join("; ");
-        throw new AppError(400, "VALIDATION_FAILED", errorMsg);
-      }
-
-      const { name, description, config } = parsed.data;
-
-      // 1. Query database
-      const { rows, headers, totalRows } = await executeDatabaseQuery(config as DatabaseSourceConfig);
-
-      // 2. Profile columns
-      const schemaProfiles = profileDataset(headers, rows, totalRows);
-
-      // 3. Save rows to file storage
-      const datasetId = uuidv4();
-      const storageFilePath = await saveDatasetRowsToFile(datasetId, rows);
-
-      // 4. Persist metadata into SQLite
-      const dataset = await persistDatasetMetadata({
-        id: datasetId,
-        name: name.trim(),
-        description: description?.trim() || undefined,
-        rowCount: totalRows,
-        columnCount: headers.length,
-        schema: schemaProfiles,
-        sampleRows: rows.slice(0, 50),
-        storagePath: storageFilePath,
-        sourceFileName: `${config.type.toUpperCase()}: ${config.database || config.projectId || "Database"}`,
-        sourceFileType: config.type.toUpperCase(),
-        sourceType: config.type === "bigquery" ? "bigquery" : "database",
-        sourceConfigJson: JSON.stringify(config),
-        lastSyncedAt: new Date(),
-        refreshIntervalSeconds: config.refreshIntervalSeconds || 0,
-        createdById: req.user?.id || undefined,
-      });
-
-      const responsePayload: ApiResponse<DatasetUploadResponse> = {
-        data: {
-          dataset,
-          sampleRows: rows.slice(0, 50),
-        },
-      };
-
-      res.status(201).json(responsePayload);
-    } catch (err) {
-      next(err);
-    }
-  }
-);
-
-/**
- * POST /api/datasets/:id/sync
- * Re-fetches the latest live data from its source (API or DB) and updates the dataset.
- */
-datasetsRouter.post(
-  "/:id/sync",
-  zParams(IdParamSchema),
-  async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-    try {
-      const id = req.params.id as string;
-      const syncResult = await syncDataset(id);
-      res.json({ data: syncResult });
-    } catch (err) {
-      next(err);
     }
   }
 );

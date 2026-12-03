@@ -24,16 +24,51 @@ process.on("unhandledRejection", (reason: unknown) => {
   logger.error("Unhandled Promise Rejection caught safely:", reason);
 });
 
+function buildCorsOriginChecker(rawOrigin: string | undefined) {
+  const entries = (rawOrigin || "http://localhost:5173")
+    .split(",")
+    .map((o) => o.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
+  const allowAll = entries.includes("*");
+  const exactOrigins = new Set(entries.filter((o) => !o.includes("*")));
+  const wildcardRegexes = entries
+    .filter((o) => o.includes("*"))
+    .map((pattern) => {
+      const escaped = pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*");
+      return new RegExp(`^${escaped}$`);
+    });
+
+  return (
+    origin: string | undefined,
+    callback: (err: Error | null, allow?: boolean) => void
+  ) => {
+    if (!origin || allowAll) {
+      return callback(null, true);
+    }
+    const normalized = origin.trim().replace(/\/+$/, "");
+    if (exactOrigins.has(normalized) || wildcardRegexes.some((re) => re.test(normalized))) {
+      return callback(null, true);
+    }
+    return callback(new Error(`Origin '${origin}' not allowed by CORS`));
+  };
+}
+
 // Middleware
 app.use(
   cors({
-    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+    origin: buildCorsOriginChecker(process.env.CORS_ORIGIN),
     credentials: true,
   })
 );
 app.use(express.json());
 app.use(requestIdMiddleware);
 app.use(authMiddleware);
+
+// Root info endpoint (useful for Render browser checks)
+app.get("/", (_req, res) => {
+  res.json({ status: "ok", service: "ai-visualizer-backend", health: "/api/health" });
+});
 
 // Routes
 app.use("/api", apiRouter);

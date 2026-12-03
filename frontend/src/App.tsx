@@ -16,6 +16,7 @@ import {
   Database,
 } from "lucide-react";
 import { FileUploadZone } from "./components/FileUploadZone.js";
+import { ConnectionStatusBar } from "./components/ConnectionStatusBar.js";
 import { ColumnSummaryPanel } from "./components/ColumnSummaryPanel.js";
 import { DataPreviewTable } from "./components/DataPreviewTable.js";
 import { ExportMenu } from "./components/ExportMenu.js";
@@ -29,7 +30,7 @@ import { useApplyTheme, ThemeSwitcher } from "./theme/index.js";
 import { useDashboard } from "./hooks/useDashboard.js";
 import { useDashboardStore } from "./state/index.js";
 import { exportNodeToPng } from "./export/pngExport.js";
-import { exportDatasetCsv, syncDataset } from "./api/datasets.js";
+import { exportDatasetCsv } from "./api/datasets.js";
 import type {
   DatasetUploadResponse,
   FieldSemanticType,
@@ -151,45 +152,7 @@ export const App: React.FC = () => {
     }
   }, [dashboardState]);
 
-  const [isSyncingLive, setIsSyncingLive] = useState<boolean>(false);
-
-  // Live Auto-Refresh polling if refreshIntervalSeconds is configured
-  useEffect(() => {
-    if (!currentDataset?.id || !currentDataset.refreshIntervalSeconds || currentDataset.refreshIntervalSeconds <= 0) {
-      return;
-    }
-    const intervalMs = currentDataset.refreshIntervalSeconds * 1000;
-    const intervalId = setInterval(async () => {
-      try {
-        const syncRes = await syncDataset(currentDataset.id);
-        useDashboardStore.getState().setCurrentDataset(syncRes.dataset, syncRes.sampleRows);
-      } catch (err) {
-        console.warn("Auto-sync error:", err);
-      }
-    }, intervalMs);
-
-    return () => clearInterval(intervalId);
-  }, [currentDataset?.id, currentDataset?.refreshIntervalSeconds]);
-
-  const handleSyncLiveDataset = async () => {
-    if (!currentDataset?.id) return;
-    setIsSyncingLive(true);
-    try {
-      const syncRes = await syncDataset(currentDataset.id);
-      useDashboardStore.getState().setCurrentDataset(syncRes.dataset, syncRes.sampleRows);
-      useDashboardStore.getState().showToast(
-        `Live data refreshed! ${syncRes.rowsCount} records updated.`,
-        "success"
-      );
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Failed to sync live data.";
-      useDashboardStore.getState().showToast(msg, "error");
-    } finally {
-      setIsSyncingLive(false);
-    }
-  };
-
-  // When a dataset is uploaded or connected, ensure a dashboard exists
+  // When a dataset is uploaded, ensure a dashboard exists
   const handleUploadSuccess = async (data: DatasetUploadResponse) => {
     useDashboardStore.getState().setCurrentDataset(data.dataset, data.sampleRows);
 
@@ -228,6 +191,7 @@ export const App: React.FC = () => {
   };
 
   const handleReset = () => {
+    useChatStore.getState().closeChat();
     useDashboardStore.getState().setCurrentDataset(null, []);
     useDashboardStore.getState().setCurrentDashboard(null);
   };
@@ -390,14 +354,7 @@ export const App: React.FC = () => {
                   title="Manage datasets attached to this dashboard"
                   className="hidden sm:flex items-center space-x-2 bg-app-bg/60 hover:bg-app-bg px-3 py-1.5 rounded-lg border border-app-border text-xs transition-colors min-h-[44px]"
                 >
-                  {currentDataset.sourceType && currentDataset.sourceType !== "file" ? (
-                    <span className="flex items-center gap-1.5 font-bold text-[11px] text-emerald-400">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-                      LIVE {currentDataset.sourceType.toUpperCase()}
-                    </span>
-                  ) : (
-                    <span className="w-2 h-2 rounded-full bg-app-success animate-pulse" aria-hidden="true" />
-                  )}
+                  <span className="w-2 h-2 rounded-full bg-app-success animate-pulse" aria-hidden="true" />
                   <span className="text-app-text font-medium truncate max-w-[180px]">
                     {attachedDatasets.length > 1
                       ? `${attachedDatasets.length} datasets`
@@ -413,19 +370,6 @@ export const App: React.FC = () => {
                   <Database className="w-3.5 h-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Datasets</span>
                 </button>
-
-                {currentDataset.sourceType && currentDataset.sourceType !== "file" && (
-                  <button
-                    type="button"
-                    onClick={handleSyncLiveDataset}
-                    disabled={isSyncingLive}
-                    title="Refresh and sync data from live source"
-                    className="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition-all min-h-[44px]"
-                  >
-                    <RefreshCw className={`w-3.5 h-3.5 ${isSyncingLive ? "animate-spin" : ""}`} aria-hidden="true" />
-                    <span>Sync Now</span>
-                  </button>
-                )}
 
                 <button
                   type="button"
@@ -448,13 +392,13 @@ export const App: React.FC = () => {
             <div className="text-center max-w-2xl mx-auto space-y-3">
               <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-app-primary/10 border border-app-primary/20 text-app-primary text-xs font-medium">
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Deterministic Ingestion & Live Visual Studio</span>
+                <span>CSV & Excel Ingestion & Visual Studio</span>
               </div>
               <h1 className="text-2xl sm:text-4xl font-extrabold text-app-text tracking-tight">
-                Connect Data & Build Live Dashboards
+                Upload Your Data & Build Visual Dashboards
               </h1>
               <p className="text-sm sm:text-base text-app-muted leading-relaxed">
-                Upload CSV/Excel files, connect live REST APIs, or query PostgreSQL, MySQL, SQLite, and Google BigQuery with automated live sync.
+                Upload a CSV or Excel (.xlsx) file to automatically profile your data and visualize it manually or with the AI chatbot.
               </p>
             </div>
 
@@ -659,12 +603,16 @@ export const App: React.FC = () => {
         onDetach={handleDetachDataset}
       />
 
-      {/* AI Chat Panel — floating toggle; full-screen overlay on mobile, side panel on larger screens.
-          Its FAB hides while Properties occupies the same bottom-right corner. */}
-      <ChatPanel dashboardId={dashboard?.id} selectedVisual={selectedVisual} hideFab={isPropertiesVisible} />
+      {/* AI Chat Panel — only visible after a dataset is uploaded and the dashboard canvas is active */}
+      {currentDataset && dashboard && (
+        <ChatPanel dashboardId={dashboard.id} selectedVisual={selectedVisual} hideFab={isPropertiesVisible} />
+      )}
 
       {/* Command History — opened from the toolbar's history icon */}
       <HistoryPanel dashboardId={dashboard?.id} />
+
+      {/* Frontend <-> Backend Connectivity Status Bar */}
+      <ConnectionStatusBar />
     </div>
   );
 };

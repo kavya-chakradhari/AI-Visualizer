@@ -4,6 +4,3 @@ export * from "./profiler.js";
 export * from "./upload.js";
 export * from "./storage.js";
 export * from "./csvExport.js";
-export * from "./connectors/apiConnector.js";
-export * from "./connectors/databaseConnector.js";
-export * from "./connectors/syncService.js";
