@@ -1,4 +1,4 @@
-import type { ColumnProfile, FieldSemanticType } from "@ai-vis/types";
+import type { ColumnProfile, FieldSemanticType } from "../types/index.js";
 
 /**
  * Pure deterministic and statistical data profiler.

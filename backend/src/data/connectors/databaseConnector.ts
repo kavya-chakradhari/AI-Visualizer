@@ -1,4 +1,4 @@
-import type { DatabaseSourceConfig, DatabaseTestResponse } from "@ai-vis/types";
+import type { DatabaseSourceConfig, DatabaseTestResponse } from "../../types/index.js";
 import prisma from "../../db/client.js";
 
 /**

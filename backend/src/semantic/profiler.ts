@@ -1,4 +1,4 @@
-import type { ColumnProfile, FieldSemanticType } from "@ai-vis/types";
+import type { ColumnProfile, FieldSemanticType } from "../types/index.js";
 
 const CURRENCY_REGEX = /^[$€£¥₹]\s*-?[\d,]+(\.\d+)?$|^-?[\d,]+(\.\d+)?\s*[$€£¥₹]$/;
 const PERCENTAGE_REGEX = /^-?[\d,]+(\.\d+)?\s*%$/;

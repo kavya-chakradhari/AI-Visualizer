@@ -5,8 +5,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
-import { createEmptyDashboardState } from "@ai-vis/types";
-import type { ColumnProfile } from "@ai-vis/types";
+import { createEmptyDashboardState } from "../../types/index.js";
+import type { ColumnProfile } from "../../types/index.js";
 import { buildAIContext, type DatasetSchemaMap } from "../context.js";
 
 function schemaMap(schema: ColumnProfile[], id = "ds_1", name = "Dataset"): DatasetSchemaMap {

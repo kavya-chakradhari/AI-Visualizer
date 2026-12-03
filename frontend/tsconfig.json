@@ -18,8 +18,7 @@
     "noFallthroughCasesInSwitch": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@ai-vis/types": ["../packages/types/src/index.ts"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["src"],

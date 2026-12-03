@@ -3,7 +3,7 @@ import { executeApiRequest } from "./apiConnector.js";
 import { executeDatabaseQuery } from "./databaseConnector.js";
 import { profileDataset } from "../profiler.js";
 import { saveDatasetRowsToFile } from "../storage.js";
-import type { Dataset, DatasetSyncResponse, ApiSourceConfig, DatabaseSourceConfig } from "@ai-vis/types";
+import type { Dataset, DatasetSyncResponse, ApiSourceConfig, DatabaseSourceConfig } from "../../types/index.js";
 
 /**
  * Re-fetches the latest data from an API or Database source, updates disk storage,

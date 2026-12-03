@@ -45,7 +45,7 @@ import type {
   CommandInput,
   Dashboard,
   DashboardState,
-} from "@ai-vis/types";
+} from "../types/index.js";
 
 // Local names kept for readability within this module and for existing
 // imports elsewhere in the backend; these are the shared contract types from

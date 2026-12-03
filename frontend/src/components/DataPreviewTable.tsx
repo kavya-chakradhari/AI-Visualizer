@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Search, Table as TableIcon, ArrowUpDown } from "lucide-react";
-import type { ColumnProfile } from "@ai-vis/types";
+import type { ColumnProfile } from "../types/index.js";
 
 interface DataPreviewTableProps {
   columns: ColumnProfile[];

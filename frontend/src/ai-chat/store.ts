@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { CommandInput, DashboardState } from "@ai-vis/types";
+import type { CommandInput, DashboardState } from "../types/index.js";
 import { sendAIMessage, confirmAICommands } from "../api/ai.js";
 
 export interface PendingConfirmation {

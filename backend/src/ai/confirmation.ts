@@ -9,7 +9,7 @@
  * the model's flag, so it can only ever push a decision towards requiring
  * confirmation, never away from it.
  */
-import type { CommandInput } from "@ai-vis/types";
+import type { CommandInput } from "../types/index.js";
 
 const DESTRUCTIVE_TYPES = new Set(["DELETE_VISUAL", "DELETE_PAGE", "DELETE_MEASURE"]);
 const BULK_VISUAL_THRESHOLD = 3;

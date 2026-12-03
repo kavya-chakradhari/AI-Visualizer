@@ -10,7 +10,7 @@
  * can produce a command referencing a made-up field; this guard is what
  * actually stops it from reaching execution.
  */
-import type { CommandInput } from "@ai-vis/types";
+import type { CommandInput } from "../types/index.js";
 import type { AIContext } from "./context.js";
 import { suggestFieldNames } from "./suggest.js";
 

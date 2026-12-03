@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction, ErrorRequestHandler } from "express";
-import type { ApiErrorResponse } from "@ai-vis/types";
+import type { ApiErrorResponse } from "../types/index.js";
 import { logStructured } from "../utils/index.js";
 
 export class AppError extends Error {

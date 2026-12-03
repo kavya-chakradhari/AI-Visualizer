@@ -17,7 +17,7 @@ import { dashboardEngine } from "../../state/index.js";
 import { processAIMessage, confirmAICommands } from "../service.js";
 import { MockProvider } from "../providers/mock.js";
 import { clearSession } from "../session.js";
-import type { ColumnProfile } from "@ai-vis/types";
+import type { ColumnProfile } from "../../types/index.js";
 
 function column(
   name: string,

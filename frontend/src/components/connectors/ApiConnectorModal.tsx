@@ -12,7 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { testApiSource, connectApiDataset } from "../../api/datasets.js";
-import type { DatasetUploadResponse, ApiSourceConfig, ApiTestResponse } from "@ai-vis/types";
+import type { DatasetUploadResponse, ApiSourceConfig, ApiTestResponse } from "../../types/index.js";
 
 interface ApiConnectorModalProps {
   isOpen: boolean;

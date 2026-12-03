@@ -3,7 +3,7 @@ import type {
   ApiErrorResponse,
   Dataset,
   DatasetUploadResponse,
-} from "@ai-vis/types";
+} from "../types/index.js";
 import { readApiError } from "./errors.js";
 import { BASE_URL } from "./config.js";
 
@@ -134,8 +134,8 @@ export async function exportDatasetCsv(datasetId: string): Promise<void> {
  * Tests an API endpoint source without saving
  */
 export async function testApiSource(
-  config: import("@ai-vis/types").ApiSourceConfig
-): Promise<import("@ai-vis/types").ApiTestResponse> {
+  config: import("../types/index.js").ApiSourceConfig
+): Promise<import("../types/index.js").ApiTestResponse> {
   const res = await fetch(`${BASE_URL}/datasets/api/test`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -144,7 +144,7 @@ export async function testApiSource(
   if (!res.ok) {
     throw await readApiError(res, `API test failed (${res.status})`);
   }
-  const json = (await res.json()) as ApiResponse<import("@ai-vis/types").ApiTestResponse>;
+  const json = (await res.json()) as ApiResponse<import("../types/index.js").ApiTestResponse>;
   return json.data;
 }
 
@@ -153,7 +153,7 @@ export async function testApiSource(
  */
 export async function connectApiDataset(
   name: string,
-  config: import("@ai-vis/types").ApiSourceConfig,
+  config: import("../types/index.js").ApiSourceConfig,
   description?: string
 ): Promise<DatasetUploadResponse> {
   const res = await fetch(`${BASE_URL}/datasets/api`, {
@@ -172,8 +172,8 @@ export async function connectApiDataset(
  * Tests a Database / BigQuery connection and SQL query without saving
  */
 export async function testDatabaseSource(
-  config: import("@ai-vis/types").DatabaseSourceConfig
-): Promise<import("@ai-vis/types").DatabaseTestResponse> {
+  config: import("../types/index.js").DatabaseSourceConfig
+): Promise<import("../types/index.js").DatabaseTestResponse> {
   const res = await fetch(`${BASE_URL}/datasets/database/test`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -182,7 +182,7 @@ export async function testDatabaseSource(
   if (!res.ok) {
     throw await readApiError(res, `Database test failed (${res.status})`);
   }
-  const json = (await res.json()) as ApiResponse<import("@ai-vis/types").DatabaseTestResponse>;
+  const json = (await res.json()) as ApiResponse<import("../types/index.js").DatabaseTestResponse>;
   return json.data;
 }
 
@@ -191,7 +191,7 @@ export async function testDatabaseSource(
  */
 export async function connectDatabaseDataset(
   name: string,
-  config: import("@ai-vis/types").DatabaseSourceConfig,
+  config: import("../types/index.js").DatabaseSourceConfig,
   description?: string
 ): Promise<DatasetUploadResponse> {
   const res = await fetch(`${BASE_URL}/datasets/database`, {
@@ -211,13 +211,13 @@ export async function connectDatabaseDataset(
  */
 export async function syncDataset(
   datasetId: string
-): Promise<import("@ai-vis/types").DatasetSyncResponse> {
+): Promise<import("../types/index.js").DatasetSyncResponse> {
   const res = await fetch(`${BASE_URL}/datasets/${datasetId}/sync`, {
     method: "POST",
   });
   if (!res.ok) {
     throw await readApiError(res, `Failed to sync dataset (${res.status})`);
   }
-  const json = (await res.json()) as ApiResponse<import("@ai-vis/types").DatasetSyncResponse>;
+  const json = (await res.json()) as ApiResponse<import("../types/index.js").DatasetSyncResponse>;
   return json.data;
 }

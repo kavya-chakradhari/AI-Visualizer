@@ -32,8 +32,8 @@ import {
 } from "../commands/schemas.js";
 import { applyCommandToDashboard } from "../commands/index.js";
 import { logger } from "../utils/index.js";
-import type { Command, CommandInput, ColumnProfile, DashboardState } from "@ai-vis/types";
-import { COMMAND_TYPE_ALIASES } from "@ai-vis/types";
+import type { Command, CommandInput, ColumnProfile, DashboardState } from "../types/index.js";
+import { COMMAND_TYPE_ALIASES } from "../types/index.js";
 import prisma from "../db/client.js";
 
 const commandsRouter = Router();

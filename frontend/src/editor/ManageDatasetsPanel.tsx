@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import type { Dataset, DatasetUploadResponse } from "@ai-vis/types";
+import type { Dataset, DatasetUploadResponse } from "../types/index.js";
 import { X, Database, Trash2, Plus, FileSpreadsheet } from "lucide-react";
 import { FileUploadZone } from "../components/FileUploadZone.js";
 

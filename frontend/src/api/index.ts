@@ -1,4 +1,4 @@
-import type { HealthResponse } from "@ai-vis/types";
+import type { HealthResponse } from "../types/index.js";
 import { BASE_URL } from "./config.js";
 import { uploadDataset, fetchDataset, listDatasets } from "./datasets.js";
 

@@ -14,7 +14,7 @@ import type { LLMProvider, GenerateCommandsInput } from "../provider.js";
 import type { AIResponse } from "../contract.js";
 import type { AIContext } from "../context.js";
 import { suggestFieldNames } from "../suggest.js";
-import type { VisualKind, Layout } from "@ai-vis/types";
+import type { VisualKind, Layout } from "../../types/index.js";
 
 const KIND_WORDS = new Set(["bar", "line", "area", "pie", "scatter", "table", "kpi"]);
 

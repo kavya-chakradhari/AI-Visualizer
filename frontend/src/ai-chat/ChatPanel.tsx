@@ -8,7 +8,7 @@ import {
   Loader2,
 } from "lucide-react";
 import clsx from "clsx";
-import type { Visual } from "@ai-vis/types";
+import type { Visual } from "../types/index.js";
 import { useAIChat } from "./useAIChat.js";
 import { ConfirmationCard } from "./ConfirmationCard.js";
 import type { ChatMessage } from "./store.js";

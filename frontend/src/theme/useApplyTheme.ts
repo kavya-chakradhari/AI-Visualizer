@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import type { Theme } from "@ai-vis/types";
-import { DARK_THEME } from "@ai-vis/types";
+import type { Theme } from "../types/index.js";
+import { DARK_THEME } from "../types/index.js";
 import { applyThemeVars } from "./applyTheme.js";
 
 /**

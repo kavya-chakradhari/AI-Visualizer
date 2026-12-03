@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import type { DashboardState } from "@ai-vis/types";
+import type { DashboardState } from "../types/index.js";
 import { useChatStore } from "./store.js";
 import { useDashboardStore } from "../state/index.js";
 

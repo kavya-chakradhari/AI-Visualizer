@@ -17,7 +17,7 @@ import assert from "node:assert/strict";
 
 import { executeCommandBatch } from "../transaction.js";
 import { DASHBOARD_ID, DATASET_SCHEMA, makeFakeStore, makeState } from "./fixtures.js";
-import type { DashboardState } from "@ai-vis/types";
+import type { DashboardState } from "../../types/index.js";
 
 const PAGE_A = "page_a";
 const PAGE_B = "page_b";

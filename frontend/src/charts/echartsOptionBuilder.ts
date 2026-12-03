@@ -1,4 +1,4 @@
-import type { Visual, Theme, AggregationType } from "@ai-vis/types";
+import type { Visual, Theme, AggregationType } from "../types/index.js";
 import { coerceNumeric } from "./numeric.js";
 
 export interface AggregateResult {

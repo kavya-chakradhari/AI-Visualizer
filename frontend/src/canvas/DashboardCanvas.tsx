@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import type { Theme, Visual } from "@ai-vis/types";
+import type { Theme, Visual } from "../types/index.js";
 import { CanvasItem } from "./CanvasItem.js";
 import { Plus, Smartphone, LayoutGrid } from "lucide-react";
 

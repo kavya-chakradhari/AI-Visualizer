@@ -7,7 +7,7 @@
  * `resultingDashboard` for anything that survives the batch, `previousDashboard`
  * for a delete (the title is gone from the resulting snapshot by definition).
  */
-import type { Command, CommandActionType, Dashboard } from "@ai-vis/types";
+import type { Command, CommandActionType, Dashboard } from "../types/index.js";
 
 function findVisualTitle(dashboard: Dashboard | undefined, visualId: unknown): string | undefined {
   if (typeof visualId !== "string" || !dashboard) return undefined;

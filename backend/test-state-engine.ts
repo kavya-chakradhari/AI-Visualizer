@@ -5,7 +5,7 @@ import {
   type Command,
   type DashboardState,
   type Visual,
-} from "@ai-vis/types";
+} from "./src/types/index.js";
 import { dashboardEngine } from "./src/state/dashboardEngine.js";
 
 async function runTests() {

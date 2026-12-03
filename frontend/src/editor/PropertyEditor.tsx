@@ -6,7 +6,7 @@ import type {
   AggregationType,
   BorderStyle,
   FontStyle,
-} from "@ai-vis/types";
+} from "../types/index.js";
 import {
   X,
   Sliders,

@@ -14,7 +14,7 @@ import {
   Database,
   HardDrive,
 } from "lucide-react";
-import type { ColumnProfile, FieldSemanticType, Dataset } from "@ai-vis/types";
+import type { ColumnProfile, FieldSemanticType, Dataset } from "../types/index.js";
 
 interface ColumnSummaryPanelProps {
   dataset: Dataset;

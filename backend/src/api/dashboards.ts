@@ -11,7 +11,7 @@ import type {
   CommandHistoryEntry,
   CommandBatchDiff,
   DashboardState,
-} from "@ai-vis/types";
+} from "../types/index.js";
 
 const dashboardsRouter = Router();
 

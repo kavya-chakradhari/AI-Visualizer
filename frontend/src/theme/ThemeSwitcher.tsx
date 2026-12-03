@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Check, ChevronDown, Palette } from "lucide-react";
-import type { Theme } from "@ai-vis/types";
-import { BUILT_IN_THEMES } from "@ai-vis/types";
+import type { Theme } from "../types/index.js";
+import { BUILT_IN_THEMES } from "../types/index.js";
 
 export interface ThemeSwitcherProps {
   currentTheme: Theme | undefined;

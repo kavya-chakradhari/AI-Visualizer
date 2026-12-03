@@ -6,8 +6,8 @@ import type {
   Command,
   CommandActionType,
   CommandAuditLog,
-} from "@ai-vis/types";
-import { applyCommand } from "@ai-vis/types";
+} from "../types/index.js";
+import { applyCommand } from "../types/index.js";
 import {
   createDashboard as apiCreateDashboard,
   fetchDashboard as apiFetchDashboard,

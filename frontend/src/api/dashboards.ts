@@ -6,7 +6,7 @@ import type {
   CommandHistoryEntry,
   CommandBatchDiff,
   DashboardState,
-} from "@ai-vis/types";
+} from "../types/index.js";
 import { readApiError } from "./errors.js";
 import { BASE_URL } from "./config.js";
 

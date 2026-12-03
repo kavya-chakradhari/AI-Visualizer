@@ -15,7 +15,7 @@ import { randomUUID } from "node:crypto";
 
 import prisma from "../../db/client.js";
 import { dashboardEngine } from "../index.js";
-import type { ColumnProfile } from "@ai-vis/types";
+import type { ColumnProfile } from "../../types/index.js";
 
 function column(
   name: string,

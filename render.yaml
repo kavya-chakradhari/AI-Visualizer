@@ -4,8 +4,9 @@ services:
     name: ai-visualizer-backend
     runtime: node
     plan: free
-    buildCommand: npm install --include=dev && npm run build -w @ai-vis/types && npm run build -w backend
-    startCommand: npm run prisma:push -w backend && npm run start -w backend
+    rootDir: backend
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run prisma:push && npm run start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV

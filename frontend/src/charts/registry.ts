@@ -1,4 +1,4 @@
-import type { VisualKind } from "@ai-vis/types";
+import type { VisualKind } from "../types/index.js";
 import {
   BarChart3,
   LineChart as LineIcon,

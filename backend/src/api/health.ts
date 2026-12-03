@@ -1,5 +1,5 @@
 import { Router, type Request, type Response } from "express";
-import type { HealthResponse } from "@ai-vis/types";
+import type { HealthResponse } from "../types/index.js";
 
 const router = Router();
 

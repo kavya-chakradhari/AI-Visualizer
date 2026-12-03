@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import prisma from "../db/client.js";
-import type { Dataset, ColumnProfile } from "@ai-vis/types";
+import type { Dataset, ColumnProfile } from "../types/index.js";
 
 export const STORAGE_DATASETS_DIR = path.resolve(process.cwd(), "data", "storage", "datasets");
 

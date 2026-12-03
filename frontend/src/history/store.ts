@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { CommandBatchDiff, CommandHistoryEntry } from "@ai-vis/types";
+import type { CommandBatchDiff, CommandHistoryEntry } from "../types/index.js";
 import { fetchCommandHistory, fetchBatchDiff } from "../api/dashboards.js";
 
 interface HistoryStoreState {

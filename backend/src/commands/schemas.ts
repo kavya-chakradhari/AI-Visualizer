@@ -21,7 +21,7 @@ import {
   normalizeCommandType,
   type CommandActionType,
   type CommandScope,
-} from "@ai-vis/types";
+} from "../types/index.js";
 
 export { COMMAND_SCHEMA_VERSION, COMMAND_SCOPES, normalizeCommandType };
 export type { CommandActionType, CommandScope };

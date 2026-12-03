@@ -1,4 +1,4 @@
-import type { Theme } from "@ai-vis/types";
+import type { Theme } from "../types/index.js";
 
 /**
  * Maps every Theme field onto a CSS custom property on :root. This is the

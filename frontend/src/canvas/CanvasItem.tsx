@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import type { Theme, Visual } from "@ai-vis/types";
+import type { Theme, Visual } from "../types/index.js";
 import { ChartRenderer } from "../charts/ChartRenderer.js";
 import {
   GripVertical,

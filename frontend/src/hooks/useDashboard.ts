@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { useDashboardStore } from "../state/index.js";
-import type { CommandActionType, Command, Page, Visual } from "@ai-vis/types";
+import type { CommandActionType, Command, Page, Visual } from "../types/index.js";
 
 /**
  * Convenience hook for accessing and dispatching commands to the active dashboard.

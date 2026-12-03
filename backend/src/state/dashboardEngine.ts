@@ -26,7 +26,7 @@ import type {
   Page,
   Visual,
   ColumnProfile,
-} from "@ai-vis/types";
+} from "../types/index.js";
 
 // ─────────────────────────────────────────────
 // Prisma helpers: serialize/deserialize Dashboard

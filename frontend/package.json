@@ -1,5 +1,5 @@
 {
-  "name": "@ai-vis/frontend",
+  "name": "ai-visualizer-frontend",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,6 @@
     "lint": "eslint \"src/**/*.{ts,tsx}\""
   },
   "dependencies": {
-    "@ai-vis/types": "*",
     "clsx": "^2.1.1",
     "echarts": "^5.6.0",
     "echarts-for-react": "^3.0.2",

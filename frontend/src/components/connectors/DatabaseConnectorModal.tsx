@@ -13,7 +13,7 @@ import {
   Cloud,
 } from "lucide-react";
 import { testDatabaseSource, connectDatabaseDataset } from "../../api/datasets.js";
-import type { DatasetUploadResponse, DatabaseSourceConfig, DatabaseTestResponse } from "@ai-vis/types";
+import type { DatasetUploadResponse, DatabaseSourceConfig, DatabaseTestResponse } from "../../types/index.js";
 
 interface DatabaseConnectorModalProps {
   isOpen: boolean;

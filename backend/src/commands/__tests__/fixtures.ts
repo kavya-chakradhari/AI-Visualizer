@@ -5,13 +5,13 @@
  * pure with respect to persistence (the executor talks to a `CommandBatchStore`
  * interface), so the whole pipeline is testable without a database.
  */
-import { createEmptyDashboardState } from "@ai-vis/types";
+import { createEmptyDashboardState } from "../../types/index.js";
 import type {
   ColumnProfile,
   Command,
   DashboardState,
   Visual,
-} from "@ai-vis/types";
+} from "../../types/index.js";
 import type { CommandBatchStore } from "../transaction.js";
 
 export const DASHBOARD_ID = "dash_test_1";

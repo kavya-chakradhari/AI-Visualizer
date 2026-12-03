@@ -30,8 +30,8 @@ import type {
   ColumnProfile,
   Page,
   Visual,
-} from "@ai-vis/types";
-import { normalizeCommandType, COMMAND_SCOPES } from "@ai-vis/types";
+} from "../types/index.js";
+import { normalizeCommandType, COMMAND_SCOPES } from "../types/index.js";
 import { PAYLOAD_SCHEMAS, KNOWN_COMMAND_TYPES, COMMAND_SCHEMA_VERSION } from "./schemas.js";
 
 // ─────────────────────────────────────────────

@@ -4,7 +4,7 @@ import path from "node:path";
 import prisma from "./src/db/client.js";
 import { dashboardEngine } from "./src/state/dashboardEngine.js";
 import { aggregateData, buildEChartsOption } from "../frontend/src/charts/echartsOptionBuilder.js";
-import type { Visual } from "@ai-vis/types";
+import type { Visual } from "./src/types/index.js";
 
 async function runAcceptanceTest() {
   console.log("==================================================");

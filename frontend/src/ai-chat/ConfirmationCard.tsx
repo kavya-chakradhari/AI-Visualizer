@@ -1,6 +1,6 @@
 import React from "react";
 import { Check, X, AlertTriangle, Loader2 } from "lucide-react";
-import type { CommandInput } from "@ai-vis/types";
+import type { CommandInput } from "../types/index.js";
 import type { PendingConfirmation } from "./store.js";
 
 /** Turns a proposed command into one short checklist line, e.g. "✓ delete chart". */

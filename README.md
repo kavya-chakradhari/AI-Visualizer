@@ -12,14 +12,18 @@ a themeable UI, and PNG/CSV export round out this MVP-complete slice.
 >
 > The backend runs on a free Render instance that sleeps when idle — the first load can take ~30–60 s. Use the built-in sample datasets on the upload screen, or upload your own CSV/XLSX, then try prompts like "bar chart of sales by region".
 
-## Monorepo layout
+## Layout
+
+Two independent apps — each has its own `package.json`, deploys on its own:
 
 ```
-frontend/          React 18 + Vite + Tailwind — the dashboard canvas, chat UI, theme system
-backend/           Express 4 + Prisma + SQLite — ingestion, command validation/execution, AI layer
-packages/types/    Shared TypeScript types (Theme, Command*, AI*, Api*) — single source of truth
-e2e/               Playwright end-to-end tests, driven against a real browser
+frontend/   React 18 + Vite + Tailwind — canvas, chat UI, themes   → deploy on Vercel (Root Directory: frontend)
+backend/    Express 4 + Prisma + SQLite — ingestion, commands, AI   → deploy on Render (render.yaml, rootDir: backend)
 ```
+
+The domain types (Theme, Command*, AI*, Api*) live in `backend/src/types` and
+`frontend/src/types`. They are identical copies — if you change one, copy the
+change to the other.
 
 ## Prerequisites
 
@@ -29,20 +33,15 @@ e2e/               Playwright end-to-end tests, driven against a real browser
 ## Dev setup
 
 ```bash
-npm install
-
-# Shared types must be compiled before the backend can resolve @ai-vis/types
-# at runtime (the frontend consumes it straight from source via a Vite alias,
-# but the backend imports it as a real package) — re-run this after editing
-# anything in packages/types/src.
-npm run build -w @ai-vis/types
+npm install              # root: only installs the `concurrently` dev helper
+npm run install:all      # installs backend/ and frontend/
 
 # Backend: copy the example env and fill in what you need (defaults work
 # out of the box with no AI API key — see "Environment variables" below)
 cp backend/.env.example backend/.env
 
 # Create the SQLite database from the Prisma schema
-npm run prisma:push -w backend   # or: cd backend && npx prisma db push
+npm run prisma:push --prefix backend
 
 npm run dev
 ```
@@ -60,40 +59,22 @@ you want separate terminals/logs.
 the AI layer, acceptance scenarios — 150+ tests, no browser needed):
 
 ```bash
-npm test -w backend
+npm test --prefix backend
 ```
-
-**End-to-end tests** (Playwright, against a real browser): upload → manual
-chart creation → AI chat command → undo → theme change → export, run against
-both a desktop and a mobile viewport.
-
-```bash
-npm install --workspace=e2e   # first time only
-cd e2e && npx playwright test
-```
-
-The suite reuses backend/frontend dev servers if they're already running
-(`playwright.config.ts`'s `webServer` blocks set `reuseExistingServer: true`),
-or starts them itself otherwise. It drives the system-installed Chrome via an
-explicit `executablePath` rather than a Playwright-managed browser download —
-set `PLAYWRIGHT_CHROME_PATH` if Chrome isn't at the default Windows install
-path, or delete that override in the config on a machine where
-`npx playwright install` can actually reach the network.
 
 ## Building for production
 
 ```bash
 npm run build
 # equivalent to:
-#   npm run build -w @ai-vis/types   (tsc)
-#   npm run build -w backend         (prisma generate && tsc -> backend/dist)
-#   npm run build -w frontend        (tsc && vite build -> frontend/dist)
+#   npm run build --prefix backend    (prisma generate && tsc -> backend/dist)
+#   npm run build --prefix frontend   (tsc && vite build -> frontend/dist)
 ```
 
 Then:
 
 - **Backend**: set `NODE_ENV=production` and run `node backend/dist/server.js`
-  (or `npm run start -w backend`). Point `DATABASE_URL` at a real database file
+  (or `npm run start --prefix backend`). Point `DATABASE_URL` at a real database file
   (or, beyond local scale, Postgres — see [Known limitations](#known-limitations)).
   With `NODE_ENV=production`, error responses never include a stack trace or
   internal validation detail — only a `code` and a human-readable `message`

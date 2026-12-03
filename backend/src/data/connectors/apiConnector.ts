@@ -1,4 +1,4 @@
-import type { ApiSourceConfig, ApiTestResponse } from "@ai-vis/types";
+import type { ApiSourceConfig, ApiTestResponse } from "../../types/index.js";
 
 /**
  * Traverses an object using dot-notation (e.g. "data.items" or "results")

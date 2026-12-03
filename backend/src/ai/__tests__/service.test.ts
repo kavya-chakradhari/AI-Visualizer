@@ -21,7 +21,7 @@ import { MockProvider } from "../providers/mock.js";
 import { AIProtocolError } from "../pipeline.js";
 import type { LLMProvider, GenerateCommandsInput } from "../provider.js";
 import type { AIResponse } from "../contract.js";
-import type { ColumnProfile } from "@ai-vis/types";
+import type { ColumnProfile } from "../../types/index.js";
 
 function column(
   name: string,

@@ -8,7 +8,7 @@
  * level) is returned as its raw payload — a generic deep-diff isn't worth the
  * complexity for the handful of commands that don't center on one visual.
  */
-import type { Command, CommandHistoryCommand, Dashboard, Visual, VisualDiffEntry } from "@ai-vis/types";
+import type { Command, CommandHistoryCommand, Dashboard, Visual, VisualDiffEntry } from "../types/index.js";
 
 function findVisual(dashboard: Dashboard, visualId: string): Visual | null {
   for (const page of dashboard.pages) {

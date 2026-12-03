@@ -14,7 +14,7 @@ import type {
   VisualKind,
   VisualEncoding,
   Layout,
-} from "@ai-vis/types";
+} from "../types/index.js";
 
 export interface AIVisualSummary {
   id: string;

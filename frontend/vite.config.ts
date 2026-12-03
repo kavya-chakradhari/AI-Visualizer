@@ -10,7 +10,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
-      "@ai-vis/types": path.resolve(__dirname, "../packages/types/src/index.ts"),
+      "./src/types/index.js": path.resolve(__dirname, "../packages/types/src/index.ts"),
     },
   },
   build: {
@@ -25,8 +25,6 @@ export default defineConfig({
           "vendor-ui": ["lucide-react", "clsx"],
           // State management & immutability
           "vendor-state": ["zustand"],
-          // Schema validation
-          "vendor-zod": ["zod"],
         },
       },
     },

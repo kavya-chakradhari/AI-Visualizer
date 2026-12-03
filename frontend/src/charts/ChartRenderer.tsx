@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import ReactECharts from "echarts-for-react";
-import type { Visual, Theme } from "@ai-vis/types";
+import type { Visual, Theme } from "../types/index.js";
 import { buildEChartsOption } from "./echartsOptionBuilder.js";
 import { coerceNumeric } from "./numeric.js";
 import { TrendingUp, TrendingDown, Table as TableIcon, Layers } from "lucide-react";

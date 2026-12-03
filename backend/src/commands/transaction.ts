@@ -13,7 +13,7 @@
  */
 
 import { randomUUID } from "node:crypto";
-import { applyCommandToDashboard } from "@ai-vis/types";
+import { applyCommandToDashboard } from "../types/index.js";
 import type {
   Command,
   CommandActionType,
@@ -22,8 +22,8 @@ import type {
   CommandScope,
   ColumnProfile,
   DashboardState,
-} from "@ai-vis/types";
-import { COMMAND_SCHEMA_VERSION } from "@ai-vis/types";
+} from "../types/index.js";
+import { COMMAND_SCHEMA_VERSION } from "../types/index.js";
 import { validateCommandFull, type ValidationStage } from "./validator.js";
 
 // ─────────────────────────────────────────────

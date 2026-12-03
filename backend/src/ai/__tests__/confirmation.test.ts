@@ -7,7 +7,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
 import { classifyRequiresConfirmation, describeConfirmationReason } from "../confirmation.js";
-import type { CommandInput } from "@ai-vis/types";
+import type { CommandInput } from "../../types/index.js";
 
 function cmd(type: string, payload: Record<string, unknown>): CommandInput {
   return { type, payload };

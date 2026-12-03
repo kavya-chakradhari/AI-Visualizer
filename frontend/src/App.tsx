@@ -36,7 +36,7 @@ import type {
   CommandPayloadMap,
   Theme,
   Visual,
-} from "@ai-vis/types";
+} from "./types/index.js";
 
 export const App: React.FC = () => {
   const {

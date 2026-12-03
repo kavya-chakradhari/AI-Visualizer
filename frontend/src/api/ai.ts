@@ -1,4 +1,4 @@
-import type { AIMessageResult, CommandInput } from "@ai-vis/types";
+import type { AIMessageResult, CommandInput } from "../types/index.js";
 import { BASE_URL } from "./config.js";
 
 /** Falls back to a structured failure if the response body isn't the shape we expect. */

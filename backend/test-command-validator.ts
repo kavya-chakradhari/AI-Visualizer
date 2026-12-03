@@ -3,7 +3,7 @@ import {
   createEmptyDashboardState,
   type Command,
   type ColumnProfile,
-} from "@ai-vis/types";
+} from "./src/types/index.js";
 import { validateCommand } from "./src/commands/validator.js";
 import { AppError } from "./src/middleware/error-handler.js";
 

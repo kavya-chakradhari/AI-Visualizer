@@ -14,7 +14,7 @@ export {
   COMMAND_SCHEMA_VERSION,
   COMMAND_SCOPES,
   COMMAND_TYPE_ALIASES,
-} from "@ai-vis/types";
+} from "../types/index.js";
 
 // ── Validation engine ──
 export { validateCommand, validateCommandFull, findSuggestions } from "./validator.js";

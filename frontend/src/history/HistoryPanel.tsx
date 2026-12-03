@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { History, X, Loader2, Bot, User, Undo2, ChevronDown, ChevronRight } from "lucide-react";
 import clsx from "clsx";
-import type { CommandHistoryEntry } from "@ai-vis/types";
+import type { CommandHistoryEntry } from "../types/index.js";
 import { useHistoryStore } from "./store.js";
 import { diffVisualFields } from "./visualFieldDiff.js";
 

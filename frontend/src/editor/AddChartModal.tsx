@@ -5,7 +5,7 @@ import type {
   ColumnProfile,
   AggregationType,
   CommandPayloadMap,
-} from "@ai-vis/types";
+} from "../types/index.js";
 import { Layers, X, Plus } from "lucide-react";
 import { CHART_REGISTRY } from "../charts/registry.js";
 

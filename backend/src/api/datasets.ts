@@ -34,7 +34,7 @@ import type {
   ColumnProfile,
   ApiSourceConfig,
   DatabaseSourceConfig,
-} from "@ai-vis/types";
+} from "../types/index.js";
 
 const datasetsRouter = Router();
 

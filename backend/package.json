@@ -1,5 +1,5 @@
 {
-  "name": "@ai-vis/backend",
+  "name": "ai-visualizer-backend",
   "version": "0.1.0",
   "private": true,
   "description": "Backend API server for AI-Native Conversational Dashboard Builder",
@@ -17,7 +17,6 @@
     "prisma:push": "prisma db push"
   },
   "dependencies": {
-    "@ai-vis/types": "*",
     "@prisma/client": "^6.4.1",
     "cors": "^2.8.5",
     "csv-parse": "^5.6.0",

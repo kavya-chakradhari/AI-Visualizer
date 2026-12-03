@@ -1,4 +1,4 @@
-import type { Visual } from "@ai-vis/types";
+import type { Visual } from "../types/index.js";
 
 export interface FieldChange {
   label: string;

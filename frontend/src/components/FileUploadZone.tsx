@@ -15,7 +15,7 @@ import { uploadDataset } from "../api/datasets.js";
 import { DUMMY_DATASETS, createDummyFile, DummyDatasetDefinition } from "../data/dummyDatasets.js";
 import { ApiConnectorModal } from "./connectors/ApiConnectorModal.js";
 import { DatabaseConnectorModal } from "./connectors/DatabaseConnectorModal.js";
-import type { DatasetUploadResponse } from "@ai-vis/types";
+import type { DatasetUploadResponse } from "../types/index.js";
 
 interface FileUploadZoneProps {
   onUploadSuccess: (data: DatasetUploadResponse) => void;

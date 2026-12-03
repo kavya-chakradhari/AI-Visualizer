@@ -17,7 +17,7 @@
  * depend on a model choosing to follow instructions.
  */
 import type { AIContext, AIVisualSummary, ReferenceResolution } from "./context.js";
-import type { VisualKind } from "@ai-vis/types";
+import type { VisualKind } from "../types/index.js";
 
 export type ReferencePhrase = "all_charts" | "this_page" | "this_chart";
 

@@ -14,8 +14,8 @@
 
 import { validateCommandFull } from "./src/commands/validator.js";
 import { createEmptyDashboardState, applyCommandToDashboard } from "./src/commands/index.js";
-import type { DashboardState, ColumnProfile } from "@ai-vis/types";
-import type { Command } from "@ai-vis/types";
+import type { DashboardState, ColumnProfile } from "./src/types/index.js";
+import type { Command } from "./src/types/index.js";
 
 // ─────────────────────────────────────────────
 // Setup: create a test dashboard with one page and one chart
