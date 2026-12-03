@@ -47,9 +47,17 @@ export async function uploadDataset(
           reject(err);
         }
       } catch {
+        const isLocalDev =
+          typeof window !== "undefined" && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+        const hint =
+          BASE_URL.startsWith("/") && !isLocalDev
+            ? " The app is calling its own host ('" +
+              BASE_URL +
+              "'), so VITE_API_URL was not set when this frontend was built. Set it to your backend URL (e.g. https://<backend>/api) in the hosting dashboard and redeploy."
+            : ` Request URL: ${BASE_URL}/datasets/upload`;
         reject(
           new Error(
-            `Failed to parse server response. Server returned HTTP ${xhr.status}: ${xhr.statusText}`
+            `Failed to parse server response. Server returned HTTP ${xhr.status}: ${xhr.statusText}.${hint}`
           )
         );
       }
