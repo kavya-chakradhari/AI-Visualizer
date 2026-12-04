@@ -25,7 +25,8 @@ Each Command is { "type": string, "payload": object }. Allowed types (snake_case
   update_style, add_filter, remove_filter, undo, redo
 
 Payload shapes for the most common types:
-  create_chart: { pageId, kind: "bar"|"line"|"area"|"pie"|"scatter"|"table"|"kpi"|"textbox"|"filter", title, encoding?: { xField?, yField?, seriesField?, measures?: [{ field, aggregation }] }, layout?, style?, datasetId? }
+  create_chart: { pageId, kind: "bar"|"line"|"area"|"pie"|"scatter"|"table"|"kpi"|"textbox"|"filter", title, encoding?: { xField?, yField?, seriesField?, measures?: [{ field, aggregation }] }, layout?: { x?: number, y?: number, width?: number, height?: number }, style?, datasetId? }
+    (In layout, always use "width" and "height" — never "w" or "h".)
   change_dimension: { pageId, visualId, slot?: "x"|"y"|"series"|"color"|"size"|"label", field }
   change_measure: { pageId, visualId, field, aggregation? }
   change_aggregation: { pageId, visualId, aggregation: "sum"|"avg"|"count"|"min"|"max"|"median"|"distinctCount" }

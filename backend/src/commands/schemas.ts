@@ -30,7 +30,21 @@ export type { CommandActionType, CommandScope };
 // Reusable primitives
 // ─────────────────────────────────────────────
 
-export const LayoutSchema = z
+function normalizeLayoutAliases(raw: unknown): unknown {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return raw;
+  const obj = { ...(raw as Record<string, unknown>) };
+  if (obj.w !== undefined && obj.width === undefined) {
+    obj.width = obj.w;
+    delete obj.w;
+  }
+  if (obj.h !== undefined && obj.height === undefined) {
+    obj.height = obj.h;
+    delete obj.h;
+  }
+  return obj;
+}
+
+const LayoutBaseSchema = z
   .object({
     x: z.number().int().min(0),
     y: z.number().int().min(0),
@@ -40,7 +54,9 @@ export const LayoutSchema = z
   })
   .strict();
 
-export const PartialLayoutSchema = LayoutSchema.partial();
+export const LayoutSchema = z.preprocess(normalizeLayoutAliases, LayoutBaseSchema);
+
+export const PartialLayoutSchema = z.preprocess(normalizeLayoutAliases, LayoutBaseSchema.partial());
 
 export const VisualKindSchema = z.enum([
   "bar",
