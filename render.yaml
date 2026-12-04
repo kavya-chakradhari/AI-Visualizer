@@ -11,15 +11,15 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: DATABASE_URL
-        value: file:./dev.db
       - key: AI_PROVIDER
         value: groq
       - key: GROQ_MODEL
         value: openai/gpt-oss-120b
       - key: AUTH_ENABLED
         value: "false"
-      # Set these two in the Render dashboard (sync: false = not stored in git):
+      # Set these in the Render dashboard (sync: false = not stored in git):
+      - key: DATABASE_URL
+        sync: false
       - key: GROQ_API_KEY
         sync: false
       - key: CORS_ORIGIN
